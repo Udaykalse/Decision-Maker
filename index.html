@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Decision Maker Pro</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  </head>
+  <body>
+    <div class="app-container">
+      <div class="welcome-screen" id="welcomeScreen">
+        <div class="welcome-content">
+          <h1><i class="fas fa-balance-scale"></i> Decision Maker Pro</h1>
+          <p>Weigh your options and make better decisions</p>
+          <div class="topic-input-container">
+            <input
+              type="text"
+              id="topicInput"
+              placeholder="What decision are you trying to make?"
+              class="topic-input"
+            />
+            <button onclick="submitTopic()" class="start-btn">
+              <span>Start Analyzing</span>
+              <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main App Content -->
+      <div class="app-content" id="appContent">
+        <header class="app-header">
+          <h2 id="topicTitle" class="current-topic"></h2>
+          <button class="back-btn" onclick="resetApp()">
+            <i class="fas fa-arrow-left"></i> Change Topic
+          </button>
+        </header>
+
+        <div class="input-section">
+          <div class="input-container">
+            <input 
+              type="text" 
+              id="itemInput" 
+              placeholder="Enter a point to consider..." 
+              class="item-input"
+            />
+            <div class="button-group">
+              <button onclick="addItem('pros')" class="add-pros-btn">
+                <i class="fas fa-plus-circle"></i> Add to Pros
+              </button>
+              <button onclick="addItem('cons')" class="add-cons-btn">
+                <i class="fas fa-plus-circle"></i> Add to Cons
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lists-container">
+          <div class="list-card pros-card">
+            <div class="list-header">
+              <h3><i class="fas fa-thumbs-up"></i> Pros</h3>
+              <span class="item-count" id="prosCount">0</span>
+            </div>
+            <ul id="prosList" class="items-list"></ul>
+          </div>
+
+          <div class="list-card cons-card">
+            <div class="list-header">
+              <h3><i class="fas fa-thumbs-down"></i> Cons</h3>
+              <span class="item-count" id="consCount">0</span>
+            </div>
+            <ul id="consList" class="items-list"></ul>
+          </div>
+        </div>
+
+        <div class="scoreboard-container">
+          <div class="scoreboard" id="scoreboard">
+            <div class="score-display">
+              <span class="pros-score" id="prosScore">0</span>
+              <span class="vs-text">vs</span>
+              <span class="cons-score" id="consScore">0</span>
+            </div>
+            <div class="verdict" id="verdict">Let's Decide!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
